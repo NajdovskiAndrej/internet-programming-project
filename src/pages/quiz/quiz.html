@@ -1,0 +1,24 @@
+<div *ngIf="loading" class="card">
+  <p>Loading quiz…</p>
+</div>
+
+<div *ngIf="!loading && !finished" class="card">
+
+  <p class="quiz-question">
+    {{ quiz[index].q }}
+  </p>
+
+  <div class="quiz-options">
+    <button
+      *ngFor="let option of quiz[index].options; let i = index"
+      (click)="answer(i)">
+      {{ option }}
+    </button>
+  </div>
+
+  <progress
+    [value]="index + 1"
+    [max]="quiz.length">
+  </progress>
+
+</div>

@@ -1,0 +1,18 @@
+<h2>Courses</h2>
+
+<div class="card" *ngFor="let c of courses">
+  <h3>{{ c.title }}</h3>
+  <p>{{ c.description }}</p>
+
+  <a
+    class="button"
+    [routerLink]="['/lesson', c.id]">
+    View Lesson
+  </a>
+
+  <a
+    class="button"
+    [routerLink]="['/quiz', c.id]">
+    Start Quiz
+  </a>
+</div>
